@@ -910,3 +910,72 @@ button {
   text-align: center;
   font-size: 14px;
 }
+/* 모바일 사이드바 열기/닫기 */
+.sidebar-toggle {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .sidebar-toggle {
+    display: block;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #edf1fa;
+    color: #405c9b;
+    font-size: 22px;
+  }
+
+  .main-layout {
+    position: relative;
+    min-width: 0;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    width: 250px;
+    max-width: 80vw;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+    transform: translateX(-110%);
+    transition: transform 0.25s ease;
+  }
+
+  .main-layout.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.active {
+    display: block;
+    position: fixed;
+    inset: 60px 0 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .content {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 12px;
+  }
+
+  .content-area {
+    min-width: 0;
+    padding: 14px;
+  }
+}

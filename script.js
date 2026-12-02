@@ -1245,7 +1245,33 @@ const loginButton = document.getElementById("loginButton");
 const signupButton = document.getElementById("signupButton");
 const logoutButton = document.getElementById("logoutButton");
 const mainLayout = document.querySelector(".main-layout");
+// 모바일 사이드바 열기/닫기
+const sidebarToggle = document.getElementById("sidebarToggle");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
 
+function closeSidebar() {
+  mainLayout.classList.remove("sidebar-open");
+  sidebarBackdrop.classList.remove("active");
+  sidebarToggle.setAttribute("aria-expanded", "false");
+}
+
+sidebarToggle.addEventListener("click", () => {
+  const isOpen = mainLayout.classList.toggle("sidebar-open");
+
+  sidebarBackdrop.classList.toggle("active", isOpen);
+  sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+sidebarBackdrop.addEventListener("click", closeSidebar);
+
+// 모바일에서 메뉴를 선택하면 사이드바 닫기
+document.querySelectorAll(".folder-item").forEach(item => {
+  item.addEventListener("click", () => {
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      closeSidebar();
+    }
+  });
+});
 function showAuthMessage(message) {
   authMessage.textContent = message;
 }
