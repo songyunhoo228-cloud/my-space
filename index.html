@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY SPACE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- 상단 영역 -->
+    <header class="topbar">
+      <div class="logo">MY SPACE</div>
+
+      <div class="top-actions">
+        <button id="searchToggle">검색</button>
+        <button id="settingsButton">설정</button>
+      </div>
+    </header>
+    <!-- 로그인·회원가입 영역 -->
+    <section id="authPanel" class="auth-panel">
+      <h2>MY SPACE 로그인</h2>
+      <p>계정으로 로그인하거나 새 계정을 만들어 주세요.</p>
+
+      <label for="authEmail">이메일</label>
+      <input
+        type="email"
+        id="authEmail"
+        placeholder="이메일 주소"
+        autocomplete="email"
+      >
+
+      <label for="authPassword">비밀번호</label>
+      <input
+        type="password"
+        id="authPassword"
+        placeholder="비밀번호"
+        autocomplete="current-password"
+      >
+
+      <div class="auth-buttons">
+        <button type="button" id="loginButton">로그인</button>
+        <button type="button" id="signupButton">회원가입</button>
+      </div>
+
+      <p id="authMessage" role="status"></p>
+    </section>
+
+    <div id="userPanel" class="user-panel" hidden>
+      <span id="userEmail"></span>
+      <button type="button" id="logoutButton">로그아웃</button>
+    </div>
+    <!-- 메인 영역 -->
+    <main class="main-layout">
+
+      <!-- 왼쪽 폴더 메뉴 -->
+      <aside class="sidebar">
+        <div class="sidebar-title">내 작업 공간</div>
+
+        <div class="folder-tree">
+
+          <div class="folder-item active" data-section="tasks">
+            <span>📋</span>
+            <span>해야 할 일</span>
+          </div>
+
+          <div class="folder-item" data-section="ideas">
+            <span>💡</span>
+            <span>하고 싶은 일</span>
+          </div>
+
+          <div class="folder-item" data-section="accounts">
+            <span>🔐</span>
+            <span>계정 기록</span>
+          </div>
+
+          <div class="folder-item" data-section="passwords">
+            <span>🔑</span>
+            <span>아이디·비밀번호</span>
+          </div>
+
+        </div>
+      <div class="backup-actions">
+  <button type="button" id="backupButton">데이터 백업</button>
+  <button type="button" id="restoreButton">백업 파일 불러오기</button>
+  <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+</div>
+      </aside>
+
+      <!-- 오른쪽 콘텐츠 영역 -->
+      <section class="content">
+
+        <div class="content-header">
+          <div>
+            <p class="breadcrumb">MY SPACE / 내 작업 공간</p>
+            <h1 id="pageTitle">해야 할 일</h1>
+          </div>
+
+          <button class="add-button" id="addButton">
+            + 새 항목
+          </button>
+        </div>
+
+        <div id="contentArea" class="content-area">
+          <p class="welcome-text">
+            오늘 해야 할 일을 정리해 보세요.
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

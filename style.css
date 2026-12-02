@@ -1,0 +1,912 @@
+
+/* 기본 설정 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  background: #f5f6f8;
+  color: #252832;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* 전체 화면 */
+.app {
+  min-height: 100vh;
+}
+
+/* 상단 메뉴 */
+.topbar {
+  height: 70px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8e9ed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #303747;
+}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.top-actions button {
+  background: #f2f3f6;
+  padding: 9px 16px;
+  border-radius: 8px;
+  color: #555b68;
+}
+
+/* 메인 레이아웃 */
+.main-layout {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+/* 왼쪽 사이드바 */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-right: 1px solid #e8e9ed;
+  padding: 28px 16px;
+}
+
+.sidebar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #969ba7;
+  margin: 0 12px 22px;
+}
+
+.folder-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.folder-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #606675;
+  transition: 0.2s;
+}
+
+.folder-item:hover {
+  background: #f5f6f8;
+}
+
+.folder-item.active {
+  background: #edf1fa;
+  color: #405c9b;
+  font-weight: 700;
+}
+
+/* 오른쪽 콘텐츠 */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 38px 42px;
+}
+
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: #a0a4ae;
+  margin-bottom: 10px;
+}
+
+.content-header h1 {
+  font-size: 27px;
+  font-weight: 750;
+  color: #303747;
+}
+
+.add-button {
+  background: #405c9b;
+  color: white;
+  padding: 12px 19px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.add-button:hover {
+  background: #304a83;
+}
+
+.content-area {
+  background: #ffffff;
+  border: 1px solid #e9eaf0;
+  border-radius: 13px;
+  min-height: 400px;
+  padding: 28px;
+}
+
+.welcome-text {
+  color: #a0a4ae;
+  font-size: 14px;
+}
+
+/* 모바일 화면 */
+@media (max-width: 700px) {
+  .topbar {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .sidebar {
+    width: 145px;
+    padding: 22px 8px;
+  }
+
+  .sidebar-title {
+    margin-left: 8px;
+    font-size: 11px;
+  }
+
+  .folder-item {
+    gap: 7px;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .content {
+    padding: 25px 14px;
+  }
+
+  .content-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .content-header h1 {
+    font-size: 21px;
+  }
+
+  .add-button {
+    padding: 10px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .content-area {
+    padding: 18px;
+  }
+}
+
+/* 해야 할 일 기능 */
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.task-form input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.task-form input[type="date"] {
+  padding: 10px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  color: #606675;
+}
+
+.task-form button {
+  padding: 10px 18px;
+  background: #405c9b;
+  color: white;
+  border-radius: 8px;
+}
+
+.task-summary {
+  font-size: 13px;
+  color: #9298a5;
+  margin-bottom: 15px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+}
+
+.task-check {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.task-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.task-name {
+  font-size: 14px;
+  color: #303747;
+  overflow-wrap: anywhere;
+}
+
+.task-date {
+  font-size: 12px;
+  color: #9ba1ad;
+}
+
+.task-item.completed .task-name {
+  text-decoration: line-through;
+  color: #a0a4ae;
+}
+
+.task-delete {
+  background: #fff0f0;
+  color: #d45d5d;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.empty-text {
+  color: #a0a4ae;
+  text-align: center;
+  padding: 45px 10px;
+  font-size: 14px;
+}
+
+@media(max-width:700px) {
+  .task-form {
+    flex-wrap: wrap;
+  }
+
+  .task-form input[type="text"] {
+    flex-basis: 100%;
+  }
+
+  .task-form input[type="date"] {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.task-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.task-filters {
+  display: flex;
+  gap: 7px;
+}
+
+.task-filters button {
+  padding: 8px 13px;
+  background: #f2f3f6;
+  color: #697080;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.task-filters button.selected {
+  background: #405c9b;
+  color: white;
+}
+
+#taskSort {
+  padding: 8px 10px;
+  border: 1px solid #e0e3e9;
+  border-radius: 7px;
+  background: white;
+  color: #606675;
+}
+
+.task-edit {
+  background: #edf1fa;
+  color: #405c9b;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+@media(max-width:700px) {
+  .task-controls {
+    align-items: flex-start;
+  }
+}
+
+/* 중요도 표시 */
+
+.task-priority {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.priority-높음 {
+  color: #d45d5d;
+}
+
+.priority-보통 {
+  color: #5575ad;
+}
+
+.priority-낮음 {
+  color: #8b929e;
+}
+
+#taskPriority {
+  padding: 10px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  background: white;
+  color: #606675;
+}
+
+.task-date {
+  display: block;
+}
+
+/* 하고 싶은 일 기능 */
+
+.idea-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: #f8f9fb;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.idea-form input,
+.idea-form textarea,
+.idea-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 13px;
+}
+
+.idea-form textarea {
+  resize: vertical;
+}
+
+.idea-form-bottom {
+  display: flex;
+  gap: 10px;
+}
+
+.idea-form-bottom select {
+  flex: 1;
+  min-width: 0;
+}
+
+.idea-form-bottom button {
+  padding: 10px 17px;
+  background: #405c9b;
+  color: white;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.idea-summary {
+  color: #9298a5;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.idea-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.idea-item {
+  padding: 17px;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+}
+
+.idea-item-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.idea-check {
+  width: 17px;
+  height: 17px;
+}
+
+.idea-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.idea-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #303747;
+  overflow-wrap: anywhere;
+}
+
+.idea-meta {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #9298a5;
+}
+
+.idea-memo {
+  margin: 13px 0 0 28px;
+  padding-top: 12px;
+  border-top: 1px solid #eeeef2;
+  color: #687080;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.idea-item.completed .idea-name {
+  text-decoration: line-through;
+  color: #a0a4ae;
+}
+
+.idea-edit,
+.idea-delete {
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.idea-edit {
+  background: #edf1fa;
+  color: #405c9b;
+}
+
+.idea-delete {
+  background: #fff0f0;
+  color: #d45d5d;
+}
+
+@media(max-width:700px) {
+  .idea-form-bottom {
+    flex-wrap: wrap;
+  }
+
+  .idea-form-bottom button {
+    width: 100%;
+  }
+
+  .idea-item-top {
+    flex-wrap: wrap;
+  }
+}
+
+/* 하고 싶은 일 입력 화면 정리 */
+
+.idea-form-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(130px, 1fr) minmax(130px, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.idea-category-manager {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  background: #f8f9fc;
+  border: 1px solid #e5e8ef;
+  border-radius: 9px;
+}
+
+.idea-category-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.idea-category-add input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+}
+
+.idea-category-add button {
+  height: 40px;
+  padding: 0 20px;
+  background: #405c9b;
+  color: white;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.idea-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.idea-category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  background: white;
+  border: 1px solid #e1e5ed;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #505a6d;
+}
+
+.idea-category-tag button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: #edf1f8;
+  color: #65728b;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.idea-form-bottom > select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  background: white;
+  font-size: 13px;
+}
+
+#ideaAddButton {
+  height: 44px;
+  padding: 0 22px;
+  background: #405c9b;
+  color: white;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .idea-form-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .idea-category-manager {
+    grid-column: 1 / -1;
+  }
+
+  #ideaAddButton {
+    grid-column: 1 / -1;
+  }
+}
+/* 계정 기록 화면 */
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 24px;
+  background: #f8f9fb;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+}
+
+.account-form input,
+.account-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 13px;
+}
+
+.account-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+#accountAddButton {
+  align-self: flex-start;
+  padding: 10px 18px;
+  background: #405c9b;
+  color: white;
+  border-radius: 8px;
+}
+
+.account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.account-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 17px;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+}
+
+.account-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-service {
+  font-size: 14px;
+  font-weight: 700;
+  color: #303747;
+  overflow-wrap: anywhere;
+}
+
+.account-id {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #687080;
+  overflow-wrap: anywhere;
+}
+
+.account-memo {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eeeef2;
+  color: #687080;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.account-edit,
+.account-delete {
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.account-edit {
+  background: #edf1fa;
+  color: #405c9b;
+}
+
+.account-delete {
+  background: #fff0f0;
+  color: #d45d5d;
+}
+
+.account-empty {
+  padding: 24px;
+  color: #9298a5;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .account-item {
+    flex-wrap: wrap;
+  }
+
+  .account-info {
+    flex-basis: 100%;
+  }
+}
+/* 아이디·비밀번호 보관함 */
+
+.vault-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vault-panel h2 {
+  margin: 0;
+  color: #303747;
+  font-size: 18px;
+}
+
+.vault-panel > p {
+  margin: 0;
+  color: #687080;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vault-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: #f8f9fb;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+}
+
+.vault-form input,
+.vault-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e0e3e9;
+  border-radius: 8px;
+  background: white;
+  font: inherit;
+  font-size: 13px;
+}
+
+.vault-form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.vault-form button,
+#vaultLockButton {
+  align-self: flex-start;
+  padding: 10px 18px;
+  background: #405c9b;
+  color: white;
+  border-radius: 8px;
+}
+
+.vault-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vault-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 17px;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+  color: #687080;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.vault-item strong {
+  color: #303747;
+  font-size: 14px;
+}
+
+.vault-item input {
+  width: 150px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #e0e3e9;
+  border-radius: 6px;
+}
+
+.vault-item p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vault-delete {
+  padding: 7px 10px;
+  background: #fff0f0;
+  color: #d45d5d;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+#vaultLockButton {
+  background: #edf1fa;
+  color: #405c9b;
+}
+
+#vaultItemMessage,
+#vaultMessage {
+  color: #d45d5d;
+  font-size: 12px;
+}
+.vault-password-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vault-toggle {
+  padding: 6px 10px;
+  background: #edf1fa;
+  color: #405c9b;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.account-search,
+.vault-search {
+  margin-bottom: 16px;
+}
+
+.account-search input,
+.vault-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d8dce5;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+}
+
+.account-search input:focus,
+.vault-search input:focus {
+  outline: 2px solid #9aadd8;
+  border-color: transparent;
+}
+.search-no-results {
+  margin: 12px 0;
+  padding: 12px;
+  color: #777;
+  text-align: center;
+  font-size: 14px;
+}
