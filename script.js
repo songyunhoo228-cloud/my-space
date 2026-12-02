@@ -1272,9 +1272,12 @@ signupButton.addEventListener("click", async () => {
   showAuthMessage("회원가입을 처리하고 있어요...");
 
   const { error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
+  email,
+  password,
+  options: {
+    emailRedirectTo: "https://songyunhoo228-cloud.github.io/my-space/"
+  }
+});
 
   if (error) {
     showAuthMessage(error.message);
